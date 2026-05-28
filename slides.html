@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uiverse Style Buttons & Loaders Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f1a; --surface: #1a1a2e; --surface2: #16213e;
+    --text: #e4e4e7; --sub: #a1a1aa;
+    --mauve: #ca9ee6; --blue: #8caaee; --green: #a6d189;
+    --pink: #f4b8e4; --peach: #ef9f76; --yellow: #e5c890;
+    --red: #e78284; --teal: #81c8be;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg); color: var(--text);
+    padding: 3rem;
+  }
+  h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .subtitle { color: var(--sub); margin-bottom: 3rem; font-size: 0.95rem; }
+  h2 {
+    font-size: 1.3rem; font-weight: 700; margin: 2.5rem 0 1.5rem;
+    padding-bottom: 0.5rem; border-bottom: 1px solid var(--surface2);
+  }
+  .section { margin-bottom: 1rem; }
+  .row {
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+    align-items: center; margin-bottom: 1.5rem;
+  }
+  .row-col {
+    display: flex; flex-direction: column; gap: 1.5rem;
+    align-items: flex-start;
+  }
+  .label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    color: var(--sub); margin-bottom: 0.4rem;
+  }
+
+  /* ═══════════════════════════════════════
+     BUTTON STYLES
+     ═══════════════════════════════════════ */
+
+  /* B1: Neon Glow */
+  .btn-neon {
+    padding: 14px 32px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: all 0.3s; box-shadow: 0 0 20px rgba(102,126,234,0.3);
+  }
+  .btn-neon:hover {
+    box-shadow: 0 0 30px rgba(102,126,234,0.5), 0 0 60px rgba(118,75,162,0.2);
+    transform: translateY(-2px);
+  }
+  .btn-neon:active { transform: translateY(0); }
+
+  /* B2: Glassmorphism */
+  .btn-glass {
+    padding: 14px 32px; border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    color: #fff; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .btn-glass:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.25);
+    transform: translateY(-2px);
+  }
+
+  /* B3: Outline Fill */
+  .btn-outline {
+    padding: 14px 32px; border-radius: 12px;
+    border: 2px solid var(--mauve);
+    background: transparent;
+    color: var(--mauve); font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .btn-outline:hover {
+    background: var(--mauve); color: #fff;
+    box-shadow: 0 8px 25px rgba(202,158,230,0.3);
+  }
+
+  /* B4: Slide Fill */
+  .btn-slide {
+    padding: 14px 32px; border-radius: 12px;
+    border: 2px solid var(--blue);
+    background: transparent; color: var(--blue);
+    font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: color 0.3s; z-index: 1;
+  }
+  .btn-slide::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--blue);
+    transform: translateX(-100%); transition: transform 0.3s;
+    z-index: -1;
+  }
+  .btn-slide:hover { color: #fff; }
+  .btn-slide:hover::before { transform: translateX(0); }
+
+  /* B5: 3D Push */
+  .btn-3d {
+    padding: 14px 32px; border-radius: 12px; border: none;
+    background: var(--green); color: #1a1a2e;
+    font-size: 0.9rem; font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #7da366, 0 8px 20px rgba(0,0,0,0.3);
+    transition: all 0.15s;
+  }
+  .btn-3d:hover { transform: translateY(2px); box-shadow: 0 4px 0 #7da366, 0 6px 15px rgba(0,0,0,0.3); }
+  .btn-3d:active { transform: translateY(6px); box-shadow: 0 0 0 #7da366, 0 2px 8px rgba(0,0,0,0.3); }
+
+  /* B6: Pulse */
+  .btn-pulse {
+    padding: 14px 32px; border-radius: 50px; border: none;
+    background: var(--red); color: #fff;
+    font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: all 0.3s;
+    animation: pulse-shadow 2s infinite;
+  }
+  @keyframes pulse-shadow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(231,130,132,0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(231,130,132,0); }
+  }
+
+  /* B7: Gradient Border */
+  .btn-gborder {
+    padding: 14px 32px; border-radius: 14px;
+    border: none; background: var(--surface);
+    color: var(--text); font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; position: relative; z-index: 1;
+  }
+  .btn-gborder::before {
+    content: ''; position: absolute; inset: -2px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--mauve), var(--blue), var(--teal));
+    z-index: -1;
+  }
+  .btn-gborder::after {
+    content: ''; position: absolute; inset: 2px;
+    border-radius: 12px; background: var(--surface);
+    z-index: -1;
+  }
+  .btn-gborder:hover { color: var(--mauve); }
+
+  /* B8: Ripple */
+  .btn-ripple {
+    padding: 14px 32px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: var(--text); font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; overflow: hidden; position: relative;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s;
+  }
+  .btn-ripple::before {
+    content: ''; position: absolute;
+    width: 0; height: 0; border-radius: 50%;
+    background: rgba(202,158,230,0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+    top: var(--y, 50%); left: var(--x, 50%);
+  }
+  .btn-ripple:hover::before { width: 300px; height: 300px; }
+
+  /* B9: Arrow Slide */
+  .btn-arrow {
+    padding: 14px 28px; border-radius: 12px; border: none;
+    background: var(--peach); color: #1a1a2e;
+    font-size: 0.9rem; font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.3s;
+  }
+  .btn-arrow span { transition: transform 0.3s; }
+  .btn-arrow:hover span { transform: translateX(4px); }
+  .btn-arrow:hover { box-shadow: 0 8px 25px rgba(239,159,118,0.4); }
+
+  /* B10: Minimal Underline */
+  .btn-minimal {
+    padding: 12px 24px; border-radius: 8px; border: none;
+    background: transparent; color: var(--text);
+    font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; position: relative;
+    transition: color 0.3s;
+  }
+  .btn-minimal::after {
+    content: ''; position: absolute; bottom: 6px; left: 24px; right: 24px;
+    height: 2px; background: var(--mauve);
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .btn-minimal:hover { color: var(--mauve); }
+  .btn-minimal:hover::after { transform: scaleX(1); }
+
+  /* B11: Circular Icon */
+  .btn-circle {
+    width: 50px; height: 50px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    color: var(--text); font-size: 1.2rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s; backdrop-filter: blur(10px);
+  }
+  .btn-circle:hover {
+    background: var(--mauve); border-color: var(--mauve);
+    color: #fff; transform: scale(1.1);
+  }
+
+  /* B12: Bracket Hover */
+  .btn-bracket {
+    padding: 14px 32px; border-radius: 10px; border: none;
+    background: transparent; color: var(--text);
+    font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; position: relative;
+    transition: color 0.3s;
+  }
+  .btn-bracket::before, .btn-bracket::after {
+    content: ''; position: absolute; top: 0; bottom: 0;
+    width: 2px; background: var(--teal);
+    transition: all 0.3s; opacity: 0;
+  }
+  .btn-bracket::before { left: 0; }
+  .btn-bracket::after { right: 0; }
+  .btn-bracket:hover { color: var(--teal); }
+  .btn-bracket:hover::before, .btn-bracket:hover::after {
+    opacity: 1; top: -4px; bottom: -4px;
+  }
+
+  /* ═══════════════════════════════════════
+     LOADER STYLES
+     ═══════════════════════════════════════ */
+
+  /* L1: Spinning Circle */
+  .loader-spin {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top-color: var(--mauve);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* L2: Dots Bounce */
+  .loader-dots { display: flex; gap: 6px; align-items: center; }
+  .loader-dots span {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--mauve);
+    animation: bounce 1.4s ease-in-out infinite;
+  }
+  .loader-dots span:nth-child(2) { animation-delay: 0.2s; background: var(--blue); }
+  .loader-dots span:nth-child(3) { animation-delay: 0.4s; background: var(--teal); }
+  @keyframes bounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  /* L3: Pulse Ring */
+  .loader-pulse-ring {
+    width: 40px; height: 40px; position: relative;
+  }
+  .loader-pulse-ring::before, .loader-pulse-ring::after {
+    content: ''; position: absolute; inset: 0;
+    border-radius: 50%; border: 2px solid var(--mauve);
+    animation: pulse-ring 1.5s ease-out infinite;
+  }
+  .loader-pulse-ring::after { animation-delay: 0.5s; border-color: var(--blue); }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  /* L4: Gradient Bar */
+  .loader-bar {
+    width: 200px; height: 4px; border-radius: 999px;
+    background: rgba(255,255,255,0.1); overflow: hidden; position: relative;
+  }
+  .loader-bar::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: -40%;
+    width: 40%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--mauve), var(--blue));
+    animation: bar-slide 1.5s ease-in-out infinite;
+  }
+  @keyframes bar-slide {
+    0% { left: -40%; }
+    50% { left: 30%; width: 40%; }
+    100% { left: 100%; width: 40%; }
+  }
+
+  /* L5: Square Flip */
+  .loader-flip {
+    width: 36px; height: 36px; background: var(--mauve);
+    animation: flip 1.2s ease-in-out infinite;
+  }
+  @keyframes flip {
+    0% { transform: perspective(120px) rotateX(0) rotateY(0); }
+    50% { transform: perspective(120px) rotateX(-180deg) rotateY(0); }
+    100% { transform: perspective(120px) rotateX(-180deg) rotateY(-180deg); }
+  }
+
+  /* L6: Ring Dual */
+  .loader-dual-ring {
+    width: 44px; height: 44px; position: relative;
+  }
+  .loader-dual-ring::before {
+    content: ''; position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: var(--mauve);
+    border-bottom-color: var(--blue);
+    animation: spin 1s linear infinite;
+  }
+
+  /* L7: Wave */
+  .loader-wave { display: flex; gap: 4px; align-items: center; }
+  .loader-wave span {
+    width: 4px; height: 24px; border-radius: 4px;
+    background: var(--mauve);
+    animation: wave 1.2s ease-in-out infinite;
+  }
+  .loader-wave span:nth-child(2) { animation-delay: 0.1s; background: var(--blue); }
+  .loader-wave span:nth-child(3) { animation-delay: 0.2s; background: var(--teal); }
+  .loader-wave span:nth-child(4) { animation-delay: 0.3s; background: var(--pink); }
+  .loader-wave span:nth-child(5) { animation-delay: 0.4s; background: var(--peach); }
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.5); }
+    50% { transform: scaleY(1); }
+  }
+
+  /* L8: Dots Fade */
+  .loader-fade { display: flex; gap: 8px; }
+  .loader-fade span {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--mauve);
+    animation: fade 1.4s ease-in-out infinite;
+  }
+  .loader-fade span:nth-child(2) { animation-delay: 0.3s; }
+  .loader-fade span:nth-child(3) { animation-delay: 0.6s; }
+  @keyframes fade {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* L9: Orbit */
+  .loader-orbit {
+    width: 40px; height: 40px; position: relative; animation: spin 3s linear infinite;
+  }
+  .loader-orbit span {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 10px; border-radius: 50%; background: var(--mauve);
+  }
+  .loader-orbit span:nth-child(2) {
+    top: auto; bottom: 0; background: var(--blue); animation: none;
+  }
+
+  /* L10: Counter */
+  .loader-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem; font-weight: 600;
+    color: var(--mauve);
+  }
+
+  /* L11: Skeleton Lines */
+  .skeleton { width: 300px; }
+  .skeleton-line {
+    height: 12px; border-radius: 6px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.06) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.06) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    margin-bottom: 10px;
+  }
+  .skeleton-line:last-child { width: 60%; margin-bottom: 0; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* L12: Spinner Dots */
+  .loader-spinner-dots {
+    width: 40px; height: 40px; position: relative; animation: spin 2s linear infinite;
+  }
+  .loader-spinner-dots span {
+    position: absolute; width: 8px; height: 8px; border-radius: 50%;
+  }
+  .loader-spinner-dots span:nth-child(1) { top: 0; left: 50%; transform: translateX(-50%); background: var(--mauve); }
+  .loader-spinner-dots span:nth-child(2) { top: 50%; right: 0; transform: translateY(-50%); background: var(--blue); }
+  .loader-spinner-dots span:nth-child(3) { bottom: 0; left: 50%; transform: translateX(-50%); background: var(--teal); }
+  .loader-spinner-dots span:nth-child(4) { top: 50%; left: 0; transform: translateY(-50%); background: var(--pink); }
+
+  /* Misc */
+  .divider { height: 1px; background: var(--surface2); margin: 0.5rem 0 1rem; }
+  .code-block {
+    background: var(--surface); border-radius: 12px;
+    padding: 1.2rem; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; line-height: 1.7; color: var(--sub);
+    overflow-x: auto; white-space: pre; margin-top: 0.8rem;
+    border: 1px solid var(--surface2);
+    max-width: 600px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Uiverse Style Elements</h1>
+<p class="subtitle">Button and loading element styles for your copies. Use any of these in your own projects.</p>
+
+<h2>Buttons</h2>
+
+<div class="section">
+  <div class="row">
+    <div>
+      <div class="label">B1: Neon Glow</div>
+      <button class="btn-neon">Get Started</button>
+    </div>
+    <div>
+      <div class="label">B2: Glassmorphism</div>
+      <button class="btn-glass">Explore</button>
+    </div>
+    <div>
+      <div class="label">B3: Outline Fill</div>
+      <button class="btn-outline">Learn More</button>
+    </div>
+    <div>
+      <div class="label">B4: Slide Fill</div>
+      <button class="btn-slide">Continue</button>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="row">
+    <div>
+      <div class="label">B5: 3D Push</div>
+      <button class="btn-3d">Click Me</button>
+    </div>
+    <div>
+      <div class="label">B6: Pulse</div>
+      <button class="btn-pulse">Donate</button>
+    </div>
+    <div>
+      <div class="label">B7: Gradient Border</div>
+      <button class="btn-gborder">Submit</button>
+    </div>
+    <div>
+      <div class="label">B8: Ripple</div>
+      <button class="btn-ripple" id="ripple-btn">Hover Me</button>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="row">
+    <div>
+      <div class="label">B9: Arrow Slide</div>
+      <button class="btn-arrow">Next <span>→</span></button>
+    </div>
+    <div>
+      <div class="label">B10: Minimal Underline</div>
+      <button class="btn-minimal">Read More</button>
+    </div>
+    <div>
+      <div class="label">B11: Circular Icon</div>
+      <button class="btn-circle">→</button>
+    </div>
+    <div>
+      <div class="label">B12: Bracket Hover</div>
+      <button class="btn-bracket">Menu</button>
+    </div>
+  </div>
+</div>
+
+<h2>Loaders</h2>
+
+<div class="section">
+  <div class="row">
+    <div>
+      <div class="label">L1: Spinning Circle</div>
+      <div class="loader-spin"></div>
+    </div>
+    <div>
+      <div class="label">L2: Dots Bounce</div>
+      <div class="loader-dots"><span></span><span></span><span></span></div>
+    </div>
+    <div>
+      <div class="label">L3: Pulse Ring</div>
+      <div class="loader-pulse-ring"></div>
+    </div>
+    <div>
+      <div class="label">L4: Gradient Bar</div>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="row">
+    <div>
+      <div class="label">L5: Square Flip</div>
+      <div class="loader-flip"></div>
+    </div>
+    <div>
+      <div class="label">L6: Dual Ring</div>
+      <div class="loader-dual-ring"></div>
+    </div>
+    <div>
+      <div class="label">L7: Wave</div>
+      <div class="loader-wave"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div>
+      <div class="label">L8: Dots Fade</div>
+      <div class="loader-fade"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="row">
+    <div>
+      <div class="label">L9: Orbit</div>
+      <div class="loader-orbit"><span></span><span></span></div>
+    </div>
+    <div>
+      <div class="label">L10: Counter (JS)</div>
+      <div class="loader-counter" id="counter-loader">0%</div>
+    </div>
+    <div>
+      <div class="label">L11: Skeleton</div>
+      <div class="skeleton">
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line"></div>
+      </div>
+    </div>
+    <div>
+      <div class="label">L12: Spinner Dots</div>
+      <div class="loader-spinner-dots"><span></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Ripple effect
+  document.getElementById('ripple-btn').addEventListener('mousemove', function(e) {
+    const rect = this.getBoundingClientRect();
+    this.style.setProperty('--x', (e.clientX - rect.left) + 'px');
+    this.style.setProperty('--y', (e.clientY - rect.top) + 'px');
+  });
+
+  // Counter loader
+  let pct = 0;
+  const counterEl = document.getElementById('counter-loader');
+  setInterval(() => {
+    pct = (pct + 1) % 101;
+    counterEl.textContent = pct + '%';
+  }, 50);
+</script>
+</body>
+</html>
